@@ -69,28 +69,43 @@ const numberToWords = (amount) => {
   return `${parts.join(' ')} Only`;
 };
 
-const detailRowsLeft = (formData) => [
-  ['Employee Code', formData.employeeId],
-  ['Employee name', formData.employeeName],
-  ['Designation', formData.designation],
-  ['Location', formData.location],
-  ['Branch', formData.branchOffice],
-  ['City', formData.city],
-  ... (formData.identification || []).slice(0, Math.ceil((formData.identification || []).length / 2)).map(item => [item.name, item.value]),
-  ['Date of Joining', formatDate(formData.joiningDate)],
-];
+const UAE_HIDDEN_IDENTIFICATION_LABELS = new Set([
+  'pan number', 'permanent account number',
+  'aadhar no', 'aadhaar no', 'aadhaar number',
+  'ifsc code', 'pf account number', 'pf a/c number',
+  'uan number', 'uan', 'esic account number', 'esi number',
+]);
+
+const visibleIdentification = (formData) => (formData.identification || []).filter(
+  (item) => formData.branch !== 'UAE' || !UAE_HIDDEN_IDENTIFICATION_LABELS.has(item.name.trim().toLowerCase())
+);
+
+const detailRowsLeft = (formData) => {
+  const identification = visibleIdentification(formData);
+  return [
+    ['Employee Code', formData.employeeId],
+    ['Employee name', formData.employeeName],
+    ['Designation', formData.designation],
+    ['Location', formData.location],
+    ['Branch', formData.branchOffice],
+    ...(formData.branch !== 'UAE' ? [['City', formData.city]] : []),
+    ...identification.slice(0, Math.ceil(identification.length / 2)).map(item => [item.name, item.value]),
+    ['Date of Joining', formatDate(formData.joiningDate)],
+  ];
+};
 
 const detailRowsRight = (formData) => {
+  const identification = visibleIdentification(formData);
   const rows = [
     ['Company', formData.company],
     ['Bank Name', formData.bankName],
     ['Bank Account Number', formData.accountNumber],
-    ... (formData.identification || []).slice(Math.ceil((formData.identification || []).length / 2)).map(item => [item.name, item.value]),
+    ...identification.slice(Math.ceil(identification.length / 2)).map(item => [item.name, item.value]),
     ['Total Working Days', formData.workingDays],
   ];
   if (formData.showLop !== false) rows.push(['LOP', formData.leavesTaken]);
   if (formData.showArrears !== false) rows.push(['Arrears Days', formData.arrearsDays]);
-  rows.push(['Tax Regime', formData.taxRegime]);
+  if (formData.branch !== 'UAE') rows.push(['Tax Regime', formData.taxRegime]);
   return rows;
 };
 

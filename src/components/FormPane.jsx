@@ -1,6 +1,13 @@
 import React from 'react';
 import { Plus, Trash2, Save, RotateCcw, Cloud, CheckCircle2, AlertCircle, Loader2, GripVertical } from 'lucide-react';
 
+const UAE_HIDDEN_IDENTIFICATION_LABELS = new Set([
+  'pan number', 'permanent account number',
+  'aadhar no', 'aadhaar no', 'aadhaar number',
+  'ifsc code', 'pf account number', 'pf a/c number',
+  'uan number', 'uan', 'esic account number', 'esi number',
+]);
+
 export default function FormPane({
   formData,
   profileOptions,
@@ -132,10 +139,10 @@ export default function FormPane({
             <label>Branch</label>
             <input type="text" name="branchOffice" value={formData.branchOffice} onChange={handleInputChange} />
           </div>
-          <div className="input-group" style={{ flex: 1 }}>
+          {formData.branch !== 'UAE' && <div className="input-group" style={{ flex: 1 }}>
             <label>City</label>
             <input type="text" name="city" value={formData.city} onChange={handleInputChange} />
-          </div>
+          </div>}
         </div>
         <div className="input-group">
           <label>Date of Joining</label>
@@ -145,7 +152,7 @@ export default function FormPane({
 
       <div className="form-section">
         <h3 className="form-section-title">Identification & Account Details</h3>
-        {formData.identification.map((item) => (
+        {formData.identification.filter((item) => formData.branch !== 'UAE' || !UAE_HIDDEN_IDENTIFICATION_LABELS.has(item.name.trim().toLowerCase())).map((item) => (
           <div key={item.id} className="draggable-editor-row">
             <div className="drag-handle" title="Drag to rearrange" {...getDragHandlers('identification', formData.identification.findIndex((entry) => entry.id === item.id), reorderIdentification)}>
               <GripVertical size={16} />
@@ -231,10 +238,10 @@ export default function FormPane({
               )}
             </div>
           </div>
-          <div className="input-group" style={{ flex: 1 }}>
+          {formData.branch !== 'UAE' && <div className="input-group" style={{ flex: 1 }}>
             <label>Tax Regime</label>
             <input type="text" name="taxRegime" value={formData.taxRegime} onChange={handleInputChange} />
-          </div>
+          </div>}
         </div>
       </div>
 
