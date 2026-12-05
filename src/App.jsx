@@ -119,6 +119,12 @@ const IDENTIFICATION_TEMPLATES = {
   ],
   UAE: [
     { id: 1, name: 'Department', value: '' },
+    { id: 2, name: 'PAN Number', value: '' },
+    { id: 3, name: 'AADHAR No', value: '' },
+    { id: 4, name: 'IFSC Code', value: '' },
+    { id: 5, name: 'PF Account Number', value: '' },
+    { id: 6, name: 'UAN Number', value: '' },
+    { id: 7, name: 'ESIC Account Number', value: '' },
   ],
 };
 

@@ -1,13 +1,6 @@
 import React from 'react';
 import { Plus, Trash2, Save, RotateCcw, Cloud, CheckCircle2, AlertCircle, Loader2, GripVertical } from 'lucide-react';
 
-const UAE_HIDDEN_IDENTIFICATION_LABELS = new Set([
-  'pan number', 'permanent account number',
-  'aadhar no', 'aadhaar no', 'aadhaar number',
-  'ifsc code', 'pf account number', 'pf a/c number',
-  'uan number', 'uan', 'esic account number', 'esi number',
-]);
-
 export default function FormPane({
   formData,
   profileOptions,
@@ -152,7 +145,7 @@ export default function FormPane({
 
       <div className="form-section">
         <h3 className="form-section-title">Identification & Account Details</h3>
-        {formData.identification.filter((item) => formData.branch !== 'UAE' || !UAE_HIDDEN_IDENTIFICATION_LABELS.has(item.name.trim().toLowerCase())).map((item) => (
+        {formData.identification.map((item) => (
           <div key={item.id} className="draggable-editor-row">
             <div className="drag-handle" title="Drag to rearrange" {...getDragHandlers('identification', formData.identification.findIndex((entry) => entry.id === item.id), reorderIdentification)}>
               <GripVertical size={16} />

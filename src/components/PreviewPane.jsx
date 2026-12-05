@@ -69,19 +69,8 @@ const numberToWords = (amount) => {
   return `${parts.join(' ')} Only`;
 };
 
-const UAE_HIDDEN_IDENTIFICATION_LABELS = new Set([
-  'pan number', 'permanent account number',
-  'aadhar no', 'aadhaar no', 'aadhaar number',
-  'ifsc code', 'pf account number', 'pf a/c number',
-  'uan number', 'uan', 'esic account number', 'esi number',
-]);
-
-const visibleIdentification = (formData) => (formData.identification || []).filter(
-  (item) => formData.branch !== 'UAE' || !UAE_HIDDEN_IDENTIFICATION_LABELS.has(item.name.trim().toLowerCase())
-);
-
 const detailRowsLeft = (formData) => {
-  const identification = visibleIdentification(formData);
+  const identification = formData.identification || [];
   return [
     ['Employee Code', formData.employeeId],
     ['Employee name', formData.employeeName],
@@ -95,7 +84,7 @@ const detailRowsLeft = (formData) => {
 };
 
 const detailRowsRight = (formData) => {
-  const identification = visibleIdentification(formData);
+  const identification = formData.identification || [];
   const rows = [
     ['Company', formData.company],
     ['Bank Name', formData.bankName],
